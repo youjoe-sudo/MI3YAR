@@ -1,7 +1,1 @@
-{
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "rewrites": [
-    { "source": "/api/v1/(.*)", "destination": "/api/ping" },
-    { "source": "/((?!api/).*)", "destination": "/index.html" }
-  ]
-}
+[object Object]
