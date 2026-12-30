@@ -11,6 +11,8 @@
     "build": "vite build",
     "typecheck": "tsc --noEmit",
     "migrate": "tsx server/src/database/migrate-cli.ts",
+    "test:regression": "tsx scripts/regression-check.ts",
+    "test:providers": "tsx scripts/search-providers-check.ts",
     "start": "cross-env NODE_ENV=production tsx server/index.ts"
   },
   "dependencies": {

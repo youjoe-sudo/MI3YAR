@@ -2166,3 +2166,1515 @@ table.data td .btn {
   white-space: nowrap;
   border: 0;
 }
+
+/* ---------- محرك التحقق متعدد المصادر: التقرير ---------- */
+.report-score.report-score-5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.research-panel {
+  margin-top: 0.2rem;
+}
+
+.research-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin-top: 0.7rem;
+}
+
+.research-cell {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.65rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.research-num {
+  font-family: var(--font-mono);
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.research-label {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+.research-hint {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.research-providers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.1rem;
+  align-items: center;
+  margin-top: 0.85rem;
+  font-size: 0.84rem;
+}
+
+.research-providers .chip {
+  margin-inline-start: 0.25rem;
+}
+
+.claim-card.claim-na {
+  border-inline-start-color: var(--muted);
+}
+
+.evidence-group {
+  margin-top: 0.65rem;
+}
+
+.evidence-group-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.evidence-group-label.ok {
+  color: var(--ok);
+}
+
+.evidence-group-label.danger {
+  color: var(--danger);
+}
+
+.evidence-group-label.muted {
+  color: var(--muted);
+}
+
+.evidence-group .evidence-list {
+  margin-top: 0.2rem;
+}
+
+.claim-limits {
+  margin-top: 0.7rem;
+  padding-top: 0.55rem;
+  border-top: 1px dashed var(--border);
+}
+
+.fetch-chip.fetch-search_snippet {
+  border-color: var(--warning);
+  color: var(--warning);
+}
+
+.source-directory-note {
+  margin-top: 0.2rem;
+}
+
+.sources-directory {
+  margin-top: 0.3rem;
+}
+
+.source-group {
+  margin-top: 1rem;
+}
+
+.source-group-title {
+  font-size: 0.98rem;
+  margin: 0 0 0.5rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.source-group-title .muted {
+  font-weight: 400;
+  font-size: 0.85rem;
+}
+
+.source-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.source-item {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.7rem 0.85rem;
+  min-width: 0;
+}
+
+.source-item.source-excluded {
+  opacity: 0.9;
+  border-style: dashed;
+}
+
+.source-title {
+  font-weight: 600;
+  font-size: 0.92rem;
+  overflow-wrap: anywhere;
+}
+
+.source-decision {
+  display: flex;
+  gap: 0.4rem;
+  align-items: flex-start;
+  margin-top: 0.45rem;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+}
+
+.source-decision svg {
+  flex: none;
+  margin-top: 0.2rem;
+}
+
+.source-decision.excluded {
+  color: var(--warning);
+}
+
+.source-details {
+  margin-top: 0.45rem;
+  font-size: 0.84rem;
+}
+
+.source-details summary {
+  cursor: pointer;
+  color: var(--primary);
+  font-weight: 500;
+}
+
+.source-details-body {
+  margin-top: 0.35rem;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+
+.search-log-row {
+  padding-bottom: 0.55rem;
+  border-bottom: 1px dashed var(--border);
+}
+
+.search-log-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+@media (max-width: 940px) {
+  .report-score.report-score-5 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .research-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .research-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .report-score.report-score-5 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .research-providers {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ============================================================
+   MI'YAR — Final Report UX + شخصية ميزان
+   ============================================================ */
+
+/* ---------- ميزان: متغيرات وألوان ---------- */
+.mascot-mizan {
+  --mizan-body: #1f5747;
+  --mizan-body-deep: #164034;
+  --mizan-face: #fffdf8;
+  --mizan-ink: #1e2420;
+  --mizan-copper: #b96d35;
+  --mizan-copper-soft: #f6e8da;
+  --mizan-danger: #a33b3e;
+  --mizan-danger-soft: #f6e1e1;
+  --mizan-ok: #1f6b4f;
+  --mizan-ok-soft: #dcefe5;
+}
+
+[data-theme='dark'] .mascot-mizan {
+  --mizan-body: #2f7a63;
+  --mizan-body-deep: #1d4f41;
+  --mizan-face: #f3efe4;
+  --mizan-ink: #1e2420;
+  --mizan-copper: #dc9e6c;
+  --mizan-copper-soft: #32261c;
+  --mizan-danger: #e5888b;
+  --mizan-danger-soft: #38201f;
+  --mizan-ok: #84d2ae;
+  --mizan-ok-soft: #1c332a;
+}
+
+.mascot-mizan .mascot-breathe {
+  animation: mizan-breathe 4.8s ease-in-out infinite;
+  transform-origin: 80px 132px;
+  transform-box: view-box;
+}
+
+.mascot-mizan .mascot-beam {
+  animation: mizan-beam 6.5s ease-in-out infinite;
+  transform-origin: 80px 46px;
+  transform-box: view-box;
+}
+
+.mascot-mizan .mascot-eyes {
+  animation: mizan-blink 5.8s ease-in-out infinite;
+  transform-origin: 80px 84px;
+  transform-box: view-box;
+}
+
+.mascot-mizan.mascot-welcome .mascot-arm {
+  animation: mizan-wave 2.8s ease-in-out infinite;
+  transform-origin: 119px 107px;
+  transform-box: view-box;
+}
+
+.mascot-mizan.mascot-analyzing .mascot-lens {
+  animation: mizan-scan 2.6s ease-in-out infinite;
+  transform-origin: 80px 84px;
+  transform-box: view-box;
+}
+
+.mascot-mizan.mascot-alert .mascot-mark,
+.mascot-mizan.mascot-done .mascot-mark {
+  transform-origin: 128px 44px;
+  transform-box: view-box;
+}
+
+.mascot-mizan.mascot-alert .mascot-mark {
+  animation: mizan-nudge 2.2s ease-in-out infinite;
+}
+
+.mascot-mizan.mascot-done .mascot-mark {
+  animation: mizan-mark-pop 3.2s ease-in-out infinite;
+}
+
+@keyframes mizan-breathe {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  50% { transform: translateY(-1.6px) scaleY(1.012); }
+}
+
+@keyframes mizan-beam {
+  0%, 100% { transform: rotate(-1.4deg); }
+  50% { transform: rotate(1.4deg); }
+}
+
+@keyframes mizan-blink {
+  0%, 91%, 100% { transform: scaleY(1); }
+  93%, 95% { transform: scaleY(0.08); }
+}
+
+@keyframes mizan-wave {
+  0%, 100% { transform: rotate(0deg); }
+  35% { transform: rotate(-9deg); }
+  65% { transform: rotate(4deg); }
+}
+
+@keyframes mizan-scan {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(2px, 2px) rotate(4deg); }
+}
+
+@keyframes mizan-nudge {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  30% { transform: rotate(-6deg) scale(1.04); }
+  65% { transform: rotate(4deg) scale(1); }
+}
+
+@keyframes mizan-mark-pop {
+  0%, 100% { transform: scale(1); }
+  45% { transform: scale(1.07); }
+}
+
+/* ---------- التقرير: الملخص أولًا ---------- */
+.report-v2 {
+  min-width: 0;
+  gap: 1.05rem;
+}
+
+.report-brief {
+  padding: 1.7rem 1.8rem 1.45rem;
+  border-top: 3px solid var(--border-strong);
+  background:
+    radial-gradient(560px 200px at 100% 0%, var(--bg-grain), transparent 75%),
+    var(--surface);
+  overflow: hidden;
+}
+
+.report-brief-ok { border-top-color: var(--ok); }
+.report-brief-danger { border-top-color: var(--danger); }
+.report-brief-warning { border-top-color: var(--warning); }
+.report-brief-neutral { border-top-color: var(--primary); }
+
+.report-brief-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.9rem;
+  margin-bottom: 0.95rem;
+}
+
+.report-brief .report-stamp {
+  position: static;
+  display: inline-block;
+  margin: 0;
+  transform: none;
+}
+
+.report-brief-head .report-hero-top {
+  margin-bottom: 0;
+}
+
+.report-brief h1 {
+  font-size: clamp(1.5rem, 3.1vw, 2.05rem);
+  line-height: 1.42;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.55rem;
+  max-width: 46rem;
+  color: var(--ink);
+}
+
+.report-brief .report-summary {
+  font-size: 1.03rem;
+  line-height: 1.85;
+  margin: 0 0 1.05rem;
+  max-width: 50rem;
+  color: var(--ink-soft);
+}
+
+.report-key-alert {
+  display: flex;
+  gap: 0.65rem;
+  align-items: flex-start;
+  padding: 0.8rem 0.9rem;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  border-inline-start: 3px solid var(--warning);
+  background: var(--warning-soft);
+  color: var(--ink);
+  margin-bottom: 1.05rem;
+  overflow-wrap: anywhere;
+}
+
+.report-brief-danger .report-key-alert {
+  border-inline-start-color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.report-brief-ok .report-key-alert {
+  border-inline-start-color: var(--ok);
+  background: var(--ok-soft);
+}
+
+.report-brief-neutral .report-key-alert {
+  border-inline-start-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.report-key-alert > svg {
+  flex: none;
+  margin-top: 0.28rem;
+  color: var(--warning);
+}
+
+.report-brief-danger .report-key-alert > svg { color: var(--danger); }
+.report-brief-ok .report-key-alert > svg { color: var(--ok); }
+.report-brief-neutral .report-key-alert > svg { color: var(--accent); }
+
+.report-key-label {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  opacity: 0.82;
+  margin-bottom: 0.12rem;
+}
+
+.report-key-alert p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.7;
+  font-weight: 500;
+}
+
+.report-score.report-score-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-top: 0.2rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--border-strong);
+}
+
+.report-score-4 .score-cell {
+  min-width: 0;
+  gap: 0.18rem;
+}
+
+.report-score-4 .score-num {
+  font-size: 1.65rem;
+  line-height: 1.15;
+}
+
+.report-score-4 .score-label {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+
+.report-score-4 .score-hint {
+  font-size: 0.72rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.report-next {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.4rem;
+  align-items: baseline;
+  margin-top: 1rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  line-height: 1.7;
+}
+
+.report-next strong {
+  color: var(--primary-strong);
+  font-weight: 600;
+}
+
+.report-brief-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 1rem;
+}
+
+.report-evidence-note {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.1rem;
+  margin-top: 0.85rem;
+  font-size: 0.79rem;
+  color: var(--muted);
+}
+
+.report-evidence-note span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.report-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin-top: 0.75rem;
+  padding-top: 0.65rem;
+  border-top: 1px dashed var(--border);
+}
+
+.report-review-note {
+  margin: 0;
+  align-items: flex-start;
+}
+
+.report-review-note svg { flex: none; margin-top: 0.2rem; }
+
+/* ---------- الأقسام القابلة للفتح ---------- */
+.report-disclosures {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+.report-disclosure {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  min-width: 0;
+  scroll-margin-top: calc(var(--header-h) + 1rem);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.report-disclosure:hover {
+  border-color: var(--border-strong);
+}
+
+.report-disclosure.is-open {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow);
+}
+
+.report-disclosure-attention {
+  border-inline-start: 3px solid var(--warning);
+}
+
+.report-disclosure-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  background: none;
+  border: none;
+  font: inherit;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: background 0.18s ease;
+}
+
+.report-disclosure-trigger:hover {
+  background: var(--surface-2);
+}
+
+.report-disclosure-trigger:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+  border-radius: var(--radius);
+}
+
+.report-disclosure-icon {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--primary-soft);
+  color: var(--primary-strong);
+  transition: transform 0.22s ease, background 0.2s ease;
+}
+
+.report-disclosure-attention .report-disclosure-icon {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+
+.report-disclosure.is-open .report-disclosure-icon {
+  transform: translateY(-1px);
+}
+
+.report-disclosure-heading {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.14rem;
+}
+
+.report-disclosure-heading strong {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.report-disclosure-summary {
+  font-size: 0.79rem;
+  line-height: 1.6;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.report-disclosure-count {
+  flex: none;
+  min-width: 1.7rem;
+  text-align: center;
+  padding: 0.1rem 0.42rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.report-disclosure-chevron {
+  flex: none;
+  color: var(--muted);
+  transition: transform 0.24s ease, color 0.2s ease;
+}
+
+.report-disclosure.is-open .report-disclosure-chevron {
+  transform: rotate(180deg);
+  color: var(--primary);
+}
+
+.report-disclosure-panel {
+  border-top: 1px solid var(--border);
+  padding: 1rem 1rem 1.15rem;
+  animation: report-reveal 0.26s ease both;
+  min-width: 0;
+}
+
+@keyframes report-reveal {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- الادعاءات: أكورديون مستقل ---------- */
+.claim-accordion-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+.claim-accordion {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-inline-start: 4px solid var(--border-strong);
+  border-radius: 10px;
+  overflow: hidden;
+  min-width: 0;
+  scroll-margin-top: calc(var(--header-h) + 1rem);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.claim-accordion.claim-supported { border-inline-start-color: var(--ok); }
+.claim-accordion.claim-contradicted { border-inline-start-color: var(--danger); }
+.claim-accordion.claim-unverified { border-inline-start-color: var(--warning); }
+.claim-accordion.claim-na { border-inline-start-color: var(--muted); }
+
+.claim-accordion.is-open {
+  background: var(--surface);
+  border-color: var(--border-strong);
+  border-inline-start-color: var(--primary);
+  box-shadow: 0 14px 34px -26px rgba(30, 36, 32, 0.45);
+}
+
+.claim-accordion.claim-supported.is-open { border-inline-start-color: var(--ok); }
+.claim-accordion.claim-contradicted.is-open { border-inline-start-color: var(--danger); }
+.claim-accordion.claim-unverified.is-open { border-inline-start-color: var(--warning); }
+.claim-accordion.claim-na.is-open { border-inline-start-color: var(--muted); }
+
+.claim-accordion-trigger {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.5rem;
+  padding: 0.75rem 0.9rem 0.35rem;
+  background: none;
+  border: none;
+  font: inherit;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.claim-accordion-trigger:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+  border-radius: 8px;
+}
+
+.claim-index {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  flex: none;
+}
+
+.claim-trigger-spacer {
+  flex: 1 1 auto;
+}
+
+.claim-count-chip {
+  font-size: 0.7rem;
+  line-height: 1.5;
+  padding: 0.08rem 0.45rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.claim-count-chip.ok { color: var(--ok); border-color: var(--ok); background: var(--ok-soft); }
+.claim-count-chip.danger { color: var(--danger); border-color: var(--danger); background: var(--danger-soft); }
+
+.claim-chevron {
+  flex: none;
+  color: var(--muted);
+  transition: transform 0.24s ease, color 0.2s ease;
+  margin-inline-start: 0.1rem;
+}
+
+.claim-accordion.is-open .claim-chevron {
+  transform: rotate(180deg);
+  color: var(--primary);
+}
+
+.claim-accordion-summary {
+  padding: 0 0.95rem 0.85rem;
+  min-width: 0;
+}
+
+.claim-accordion-summary .claim-text {
+  margin: 0.15rem 0 0.3rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.claim-accordion-summary .claim-explain {
+  margin: 0;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+.claim-visible-quote {
+  margin: 0.5rem 0 0;
+  padding: 0.5rem 0.7rem;
+  border-inline-start: 3px solid var(--danger);
+  border-radius: 6px;
+  background: var(--danger-soft);
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.claim-accordion-panel {
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  padding: 0.85rem 0.95rem 1rem;
+  animation: report-reveal 0.22s ease both;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.claim-accordion-meta {
+  margin-bottom: 0.5rem;
+}
+
+.claim-accordion-panel .claim-empty-note {
+  margin: 0.2rem 0 0;
+}
+
+/* ---------- عناصر داخل الأقسام ---------- */
+.sources-directory-content {
+  min-width: 0;
+}
+
+.report-inner-details {
+  margin-top: 0.85rem;
+  background: var(--surface-2);
+}
+
+.report-limits-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.2rem;
+  align-items: start;
+}
+
+.report-subhead {
+  font-size: 0.94rem;
+  margin: 0 0 0.55rem;
+  color: var(--ink);
+}
+
+.report-reading-guide {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 0.85rem 0.9rem;
+}
+
+.report-manual-list {
+  margin: 0;
+  padding-inline-start: 1.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  font-size: 0.92rem;
+  line-height: 1.75;
+  color: var(--ink-soft);
+}
+
+.report-manual-list li::marker {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-weight: 500;
+}
+
+.report-input-text {
+  margin-top: 0.8rem;
+  padding: 0.8rem 0.9rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  overflow-wrap: anywhere;
+  color: var(--ink-soft);
+}
+
+/* ---------- ميزان: الزر واللوحة والدعوة ---------- */
+.mizan-fab {
+  position: fixed;
+  inset-inline-end: max(1.1rem, env(safe-area-inset-right));
+  bottom: calc(1.1rem + env(safe-area-inset-bottom));
+  z-index: 58;
+  width: 74px;
+  height: 74px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  box-shadow: 0 14px 34px -16px rgba(30, 36, 32, 0.45), 0 2px 0 rgba(30, 36, 32, 0.04);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.mizan-fab .mascot svg {
+  filter: drop-shadow(0 4px 6px rgba(30, 36, 32, 0.16));
+}
+
+.mizan-fab:hover,
+.mizan-fab:focus-visible {
+  transform: translateY(-3px) scale(1.03);
+  border-color: var(--primary);
+  box-shadow: 0 20px 40px -18px rgba(30, 36, 32, 0.5);
+  outline: none;
+}
+
+.mizan-fab:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.mizan-fab:active {
+  transform: scale(0.97);
+}
+
+.mizan-fab.is-open {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.mizan-fab:hover .mascot-arm,
+.mizan-fab:focus-visible .mascot-arm,
+.mizan-fab.is-awake .mascot-arm {
+  animation: mizan-wave 1.4s ease-in-out infinite;
+  transform-origin: 119px 107px;
+  transform-box: view-box;
+}
+
+.mizan-fab:hover .mascot-beam,
+.mizan-fab:focus-visible .mascot-beam {
+  animation-duration: 2.6s;
+}
+
+.mizan-fab.is-touring {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.9);
+}
+
+.mizan-icon-btn {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.mizan-icon-btn:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.mizan-icon-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+.mizan-prompt {
+  position: fixed;
+  inset-inline-end: max(1.1rem, env(safe-area-inset-right));
+  bottom: calc(6.3rem + env(safe-area-inset-bottom));
+  z-index: 57;
+  width: min(340px, calc(100vw - 1.5rem));
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.75rem 0.8rem;
+  border-radius: 14px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  box-shadow: 0 18px 44px -22px rgba(30, 36, 32, 0.45);
+  animation: mizan-pop 0.28s ease both;
+}
+
+.mizan-prompt > .mascot {
+  flex: none;
+}
+
+.mizan-prompt-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.mizan-prompt-copy strong {
+  display: block;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.mizan-prompt-copy > span {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.mizan-prompt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+}
+
+.mizan-panel {
+  position: fixed;
+  inset-inline-end: max(1.1rem, env(safe-area-inset-right));
+  bottom: calc(6.3rem + env(safe-area-inset-bottom));
+  z-index: 60;
+  width: min(370px, calc(100vw - 1.5rem));
+  max-height: min(70vh, 620px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  box-shadow: 0 26px 64px -26px rgba(30, 36, 32, 0.5), 0 2px 0 rgba(30, 36, 32, 0.04);
+  animation: mizan-panel-in 0.24s ease both;
+  outline: none;
+}
+
+.mizan-panel-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.7rem 0.8rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
+  flex: none;
+}
+
+.mizan-panel-head > .mascot {
+  flex: none;
+}
+
+.mizan-panel-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.mizan-panel-title strong {
+  display: block;
+  font-size: 0.95rem;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.mizan-panel-title span {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.mizan-panel-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.8rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  scrollbar-width: thin;
+}
+
+.mizan-greeting {
+  margin: 0;
+  font-size: 0.87rem;
+  line-height: 1.75;
+  color: var(--ink-soft);
+}
+
+.mizan-context {
+  padding: 0.6rem 0.7rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--accent-soft);
+}
+
+.mizan-context-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 0.15rem;
+}
+
+.mizan-context p {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.mizan-response {
+  display: flex;
+  gap: 0.45rem;
+  align-items: flex-start;
+  padding: 0.6rem 0.7rem;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  border-inline-start: 3px solid var(--primary);
+  background: var(--primary-soft);
+  color: var(--ink);
+  animation: report-reveal 0.22s ease both;
+}
+
+.mizan-response svg {
+  flex: none;
+  margin-top: 0.25rem;
+  color: var(--primary-strong);
+}
+
+.mizan-response p {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+.mizan-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.mizan-suggestion {
+  font: inherit;
+  font-size: 0.79rem;
+  line-height: 1.5;
+  padding: 0.34rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink-soft);
+  cursor: pointer;
+  text-align: start;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease, transform 0.16s ease;
+}
+
+.mizan-suggestion:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary-strong);
+}
+
+.mizan-suggestion:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.mizan-suggestion:active {
+  transform: scale(0.98);
+}
+
+.mizan-suggestion.is-selected {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary-strong);
+}
+
+.mizan-panel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.85rem;
+  padding-top: 0.6rem;
+  border-top: 1px dashed var(--border);
+}
+
+.mizan-text-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  font-size: 0.77rem;
+  color: var(--primary-strong);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: transparent;
+  transition: text-decoration-color 0.16s ease;
+}
+
+.mizan-text-btn:hover {
+  text-decoration-color: currentColor;
+}
+
+.mizan-text-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.mizan-panel-foot {
+  flex: none;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  padding: 0.5rem 0.8rem;
+  border-top: 1px solid var(--border);
+  background: var(--surface-2);
+  font-size: 0.7rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.mizan-panel-foot svg {
+  flex: none;
+  margin-top: 0.18rem;
+}
+
+@keyframes mizan-panel-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes mizan-pop {
+  from { opacity: 0; transform: translateY(6px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ---------- جولة ميزان ---------- */
+.mizan-tour-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  pointer-events: none;
+}
+
+.mizan-tour-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: auto;
+  background: transparent;
+}
+
+.mizan-tour-spotlight {
+  position: fixed;
+  z-index: 121;
+  border-radius: 12px;
+  border: 2px solid var(--accent);
+  background: transparent;
+  box-shadow: 0 0 0 9999px rgba(17, 21, 19, 0.52);
+  pointer-events: none;
+  transition: top 0.22s ease, left 0.22s ease, width 0.22s ease, height 0.22s ease;
+}
+
+.mizan-tour-arrow {
+  position: fixed;
+  z-index: 129;
+  width: 12px;
+  height: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  transform: translateX(-50%) rotate(45deg);
+  pointer-events: none;
+}
+
+.mizan-tour-arrow-up {
+  border-top: none;
+  border-inline-start: none;
+}
+
+.mizan-tour-arrow-down {
+  border-bottom: none;
+  border-inline-end: none;
+}
+
+.mizan-tour-card {
+  position: fixed;
+  z-index: 130;
+  pointer-events: auto;
+  max-width: calc(100vw - 24px);
+  padding: 0.9rem 0.95rem 0.85rem;
+  border-radius: 14px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  box-shadow: 0 26px 70px -22px rgba(0, 0, 0, 0.55);
+  outline: none;
+  animation: mizan-pop 0.22s ease both;
+}
+
+.mizan-tour-card.is-mobile {
+  inset-inline: 0.65rem;
+  bottom: calc(0.75rem + env(safe-area-inset-bottom));
+  width: auto;
+  max-width: none;
+  max-height: min(62vh, 460px);
+  overflow-y: auto;
+  border-radius: 16px;
+  padding: 0.85rem 0.9rem calc(0.8rem + env(safe-area-inset-bottom) * 0.3);
+}
+
+.mizan-tour-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+}
+
+.mizan-tour-head > .mascot {
+  flex: none;
+}
+
+.mizan-tour-heading {
+  flex: 1;
+  min-width: 0;
+}
+
+.mizan-tour-kicker {
+  display: block;
+  font-size: 0.7rem;
+  line-height: 1.4;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.mizan-tour-heading h3 {
+  margin: 0.12rem 0 0;
+  font-size: 1rem;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.mizan-tour-body {
+  margin: 0.55rem 0 0.7rem;
+  font-size: 0.87rem;
+  line-height: 1.75;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+
+.mizan-tour-progress {
+  display: flex;
+  gap: 0.3rem;
+  margin-bottom: 0.75rem;
+}
+
+.mizan-tour-progress span {
+  width: 16px;
+  height: 4px;
+  border-radius: 99px;
+  background: var(--border);
+  transition: width 0.2s ease, background 0.2s ease;
+}
+
+.mizan-tour-progress span.done {
+  background: var(--border-strong);
+}
+
+.mizan-tour-progress span.active {
+  width: 28px;
+  background: var(--primary);
+}
+
+.mizan-tour-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.mizan-tour-actions .mizan-skip {
+  color: var(--muted);
+}
+
+/* ---------- استجابة الجوال والأجهزة المتوسطة ---------- */
+@media (max-width: 760px) {
+  .report-brief {
+    padding: 1.25rem 1.15rem 1.15rem;
+  }
+
+  .report-limits-grid {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+
+  .report-disclosure-trigger {
+    padding: 0.8rem 0.85rem;
+    gap: 0.6rem;
+  }
+
+  .report-disclosure-panel {
+    padding: 0.85rem 0.85rem 1rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .report-score.report-score-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.8rem 0.7rem;
+  }
+
+  .report-brief-actions .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  .report-entities .chip {
+    max-width: 100%;
+  }
+
+  .mizan-fab {
+    width: 62px;
+    height: 62px;
+    inset-inline-end: max(0.8rem, env(safe-area-inset-right));
+    bottom: calc(0.8rem + env(safe-area-inset-bottom));
+  }
+
+  .mizan-fab .mascot {
+    width: 52px !important;
+    height: 52px !important;
+  }
+
+  .mizan-prompt {
+    inset-inline: 0.65rem;
+    inset-inline-end: 0.65rem;
+    width: auto;
+    bottom: calc(5.3rem + env(safe-area-inset-bottom));
+  }
+
+  .mizan-panel {
+    inset-inline: 0.65rem;
+    inset-inline-end: 0.65rem;
+    width: auto;
+    bottom: calc(5.3rem + env(safe-area-inset-bottom));
+    max-height: min(72vh, 560px);
+    border-radius: 14px;
+  }
+
+  .mizan-tour-progress span {
+    width: 12px;
+  }
+
+  .mizan-tour-progress span.active {
+    width: 22px;
+  }
+}
+
+@media (max-width: 400px) {
+  .report-brief {
+    padding: 1.05rem 0.9rem 1rem;
+  }
+
+  .report-disclosure-icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .report-disclosure-trigger {
+    gap: 0.5rem;
+    padding: 0.72rem 0.7rem;
+  }
+
+  .report-disclosure-count {
+    min-width: 1.45rem;
+    font-size: 0.68rem;
+  }
+
+  .claim-accordion-trigger {
+    padding: 0.7rem 0.75rem 0.3rem;
+  }
+
+  .claim-accordion-summary {
+    padding: 0 0.8rem 0.75rem;
+  }
+
+  .claim-accordion-panel {
+    padding: 0.75rem 0.8rem 0.85rem;
+  }
+}
+
+/* ---------- الطباعة / PDF ---------- */
+@media print {
+  .report-brief,
+  .report-disclosure,
+  .claim-accordion {
+    box-shadow: none;
+    border-color: #c9c9c9;
+    background: #fff !important;
+  }
+
+  .report-disclosure,
+  .claim-accordion {
+    break-inside: avoid;
+  }
+
+  .report-brief-actions,
+  .report-disclosure-chevron,
+  .claim-chevron,
+  .claim-count-chip {
+    display: none !important;
+  }
+
+  .report-brief-head {
+    justify-content: flex-start;
+  }
+
+  .report-disclosure-panel,
+  .claim-accordion-panel {
+    display: block !important;
+  }
+
+  .mizan-root {
+    display: none !important;
+  }
+}

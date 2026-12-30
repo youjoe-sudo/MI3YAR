@@ -32,6 +32,7 @@ publicRouter.get('/meta', (_req, res) => {
     engineVersion: ENGINE_VERSION,
     providers: {
       search: getSearchProvider()?.name ?? null,
+      searchProviders: config.searchProviders,
       llm: hasLlm(),
       llmProvider: hasLlm() ? config.aiProvider || null : null,
       llmModel: hasLlm() ? config.aiModel : null,

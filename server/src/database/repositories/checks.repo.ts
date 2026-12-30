@@ -39,8 +39,8 @@ export async function insertCheck(report: CheckReport, userId: string | null, is
   const db = getDb();
   await db.transaction(async (tx) => {
     await tx.query(
-      `INSERT INTO checks (id, user_id, is_demo, input_text, input_url, opportunity_type, status, summary, report_json, mode, engine_version, created_at, completed_at)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)
+      `INSERT INTO checks (id, user_id, is_demo, input_text, input_url, opportunity_type, status, summary, report_json, research_summary, mode, engine_version, created_at, completed_at)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)
        ON CONFLICT (id) DO NOTHING`,
       [
         report.id,
@@ -52,6 +52,7 @@ export async function insertCheck(report: CheckReport, userId: string | null, is
         report.status,
         report.summary,
         JSON.stringify(report),
+        report.research ? JSON.stringify(report.research) : null,
         report.mode,
         report.engineVersion,
         report.createdAt,
@@ -62,9 +63,16 @@ export async function insertCheck(report: CheckReport, userId: string | null, is
     // المصادر أولًا لأن الأدلة تشير إليها بمفتاح أجنبي
     for (const s of report.sources) {
       await tx.query(
-        `INSERT INTO sources (id, check_id, title, url, publisher, source_tier, published_at, fetched_at, excerpt, content_hash)
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)`,
-        [s.id, report.id, s.title, s.url, s.publisher, s.tier, s.publishedAt, s.fetchedAt, s.excerpt, null],
+        `INSERT INTO sources (id, check_id, title, url, final_url, domain, publisher, source_tier, source_type, fetch_mode, provider, discovery_query, published_at, fetched_at, excerpt, content_hash, relevance_score, relevance_reason, quality_score, quality_reasons, included, exclusion_reason, used_as_evidence)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23)`,
+        [
+          s.id, report.id, s.title, s.url, s.finalUrl ?? null, s.domain ?? null, s.publisher, s.tier,
+          s.sourceType ?? null, s.fetchMode ?? null, s.provider ?? null, s.query ?? null,
+          s.publishedAt, s.fetchedAt, s.excerpt, s.contentHash ?? null,
+          s.relevanceScore ?? null, s.relevanceReason ?? null, s.qualityScore ?? null,
+          s.qualityReasons ? JSON.stringify(s.qualityReasons) : null,
+          s.included !== false, s.exclusionReason ?? null, Boolean(s.usedAsEvidence),
+        ],
       );
     }
     for (const claim of report.claims) {
@@ -78,10 +86,32 @@ export async function insertCheck(report: CheckReport, userId: string | null, is
         const exists = report.sources.some((s) => s.id === ev.sourceId);
         if (!exists) continue;
         await tx.query(
-          `INSERT INTO claim_evidence (id, claim_id, source_id, relation, reason) VALUES ($1,$2,$3,$4,$5)`,
-          [`ev_${crypto.randomBytes(6).toString('hex')}`, `${report.id}_${claim.id}`, ev.sourceId, ev.relation, ev.reason],
+          `INSERT INTO claim_evidence (id, claim_id, source_id, relation, reason, support_excerpt, match_strength) VALUES ($1,$2,$3,$4,$5,$6,$7)`,
+          [`ev_${crypto.randomBytes(6).toString('hex')}`, `${report.id}_${claim.id}`, ev.sourceId, ev.relation, ev.reason, ev.excerpt ?? null, ev.matchStrength ?? null],
         );
       }
+    }
+    // سجل استعلامات البحث ونتائجها الخام (بما فيها المكرر والمستبعد)
+    const queryIdByText = new Map<string, string>();
+    for (const [i, q] of (report.searchQueries || []).entries()) {
+      const qid = `sq_${crypto.randomBytes(6).toString('hex')}`;
+      queryIdByText.set(q.query, qid);
+      await tx.query(
+        `INSERT INTO search_queries (id, check_id, query, purpose, claim_ids, round) VALUES ($1,$2,$3,$4,$5,$6)`,
+        [qid, report.id, q.query, q.purpose, JSON.stringify(q.claimIds), q.round || i + 1],
+      );
+    }
+    for (const r of report.searchResultsLog || []) {
+      const qid = queryIdByText.get(r.query) || null;
+      await tx.query(
+        `INSERT INTO search_results (id, check_id, query_id, provider, title, url, snippet, domain, duplicate, relevant, relevance_score, exclusion_reason)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)`,
+        [
+          `sr_${crypto.randomBytes(6).toString('hex')}`, report.id, qid, r.provider, r.title, r.url, r.snippet ?? null,
+          (() => { try { return new URL(r.url).hostname.toLowerCase().replace(/^www\./, ''); } catch { return null; } })(),
+          Boolean(r.duplicate), r.relevant, r.relevanceScore ?? null, r.exclusionReason ?? null,
+        ],
+      );
     }
   });
 }

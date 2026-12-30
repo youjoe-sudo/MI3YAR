@@ -1,6 +1,12 @@
-import type { CheckReport, ClaimResult, EvidenceItem, LinkCheck, OverallStatus, StageTrace } from '../../../../shared/types.js';
+import type { CheckReport, ClaimResult, EvidenceItem, LinkCheck, OverallStatus, ResearchSummary, StageTrace } from '../../../../shared/types.js';
 
 const T = '2026-01-10T09:00:00.000Z';
+
+const demoResearch = (included: number, evidence: number, excluded = 0): ResearchSummary => ({
+  queriesPlanned: 0, queriesExecuted: 0, resultsDiscovered: 0, uniqueCandidates: 0, pagesFetched: 0, pagesFailed: 0,
+  sourcesAnalyzed: included + excluded, sourcesIncluded: included, sourcesUsedAsEvidence: evidence, sourcesExcluded: excluded,
+  providersConfigured: [], providersUsed: [], failedProviders: [], cacheHits: 0, expansionRounds: 0, directUrlsChecked: 0,
+});
 
 const stages = (status: OverallStatus, demoNote: string): StageTrace[] => [
   { stage: 'INPUT_NORMALIZATION', label: 'تطبيع المدخلات', ok: true, detail: 'نص مثال توضيحي ثابت.' },
@@ -24,14 +30,14 @@ function ev(sourceId: string, title: string, url: string, tier: 'A' | 'B' | 'C' 
   return { sourceId, title, url, publisher: new URL(url).hostname, tier, excerpt, publishedAt: null, fetchedAt: T, relation, reason };
 }
 
-const src1 = { id: 'demo_src_supported', title: '[توضيحي] صفحة برنامج التدريب', url: 'https://training.example.com/apply', publisher: 'training.example.com', tier: 'A' as const, fetchedAt: T, publishedAt: null, excerpt: 'يُغلق التقديم على برنامج التدريب الصيفي في 15 يناير 2026. التقديم مجاني ولا توجد أي رسوم للتسجيل. البرنامج متاح لطلاب المرحلة الثانوية من جميع المحافظات.' };
-const src2 = { id: 'demo_src_conflict', title: '[توضيحي] صفحة المسابقة السنوية', url: 'https://contest.example.org/dates', publisher: 'contest.example.org', tier: 'A' as const, fetchedAt: T, publishedAt: null, excerpt: 'يُغلق باب التقديم على المسابقة السنوية في 28 فبراير 2026. المسابقة مخصصة لطلاب المدارس في المرحلتين الإعدادية والثانوية.' };
+const src1 = { id: 'demo_src_supported', title: '[توضيحي] صفحة برنامج التدريب', url: 'https://training.example.com/apply', publisher: 'training.example.com', tier: 'A' as const, fetchedAt: T, publishedAt: null, excerpt: 'يُغلق التقديم على برنامج التدريب الصيفي في 15 يناير 2027. التقديم مجاني ولا توجد أي رسوم للتسجيل. البرنامج متاح لطلاب المرحلة الثانوية من جميع المحافظات.' };
+const src2 = { id: 'demo_src_conflict', title: '[توضيحي] صفحة المسابقة السنوية', url: 'https://contest.example.org/dates', publisher: 'contest.example.org', tier: 'A' as const, fetchedAt: T, publishedAt: null, excerpt: 'يُغلق باب التقديم على المسابقة السنوية في 28 فبراير 2027. المسابقة مخصصة لطلاب المدارس في المرحلتين الإعدادية والثانوية.' };
 
 const demo1Claims: ClaimResult[] = [
   {
-    id: 'claim_01', text: 'آخر موعد للتقديم هو 15 يناير 2026.', type: 'deadline', status: 'SUPPORTED',
-    originalExcerpt: 'آخر موعد للتقديم هو 15 يناير 2026.', explanation: 'المصدر التوضيحي يذكر الموعد النهائي نفسه.',
-    evidence: [ev(src1.id, src1.title, src1.url, 'A', 'يُغلق التقديم على برنامج التدريب الصيفي في 15 يناير 2026.', 'supports', 'المصدر يذكر الموعد النهائي نفسه.')],
+    id: 'claim_01', text: 'آخر موعد للتقديم هو 15 يناير 2027.', type: 'deadline', status: 'SUPPORTED',
+    originalExcerpt: 'آخر موعد للتقديم هو 15 يناير 2027.', explanation: 'المصدر التوضيحي يذكر الموعد النهائي نفسه.',
+    evidence: [ev(src1.id, src1.title, src1.url, 'A', 'يُغلق التقديم على برنامج التدريب الصيفي في 15 يناير 2027.', 'supports', 'المصدر يذكر الموعد النهائي نفسه.')],
   },
   {
     id: 'claim_02', text: 'التقديم مجاني بالكامل.', type: 'fee', status: 'SUPPORTED',
@@ -54,10 +60,10 @@ const link1: LinkCheck = {
 
 const demo2Claims: ClaimResult[] = [
   {
-    id: 'claim_01', text: 'آخر موعد للتقديم هو 20 مارس 2026.', type: 'deadline', status: 'CONTRADICTED',
-    originalExcerpt: 'آخر موعد للتقديم هو 20 مارس 2026.',
-    explanation: 'المصدر يذكر تاريخًا مختلفًا (28 فبراير 2026) عن التاريخ المذكور في الإعلان.',
-    evidence: [ev(src2.id, src2.title, src2.url, 'A', 'يُغلق باب التقديم على المسابقة السنوية في 28 فبراير 2026.', 'contradicts', 'المصدر يذكر تاريخًا مختلفًا (28 فبراير 2026) عن التاريخ المذكور في الإعلان.')],
+    id: 'claim_01', text: 'آخر موعد للتقديم هو 20 مارس 2027.', type: 'deadline', status: 'CONTRADICTED',
+    originalExcerpt: 'آخر موعد للتقديم هو 20 مارس 2027.',
+    explanation: 'المصدر يذكر تاريخًا مختلفًا (28 فبراير 2027) عن التاريخ المذكور في الإعلان.',
+    evidence: [ev(src2.id, src2.title, src2.url, 'A', 'يُغلق باب التقديم على المسابقة السنوية في 28 فبراير 2027.', 'contradicts', 'المصدر يذكر تاريخًا مختلفًا (28 فبراير 2027) عن التاريخ المذكور في الإعلان.')],
   },
   {
     id: 'claim_02', text: 'المسابقة مخصصة لطلاب المدارس.', type: 'eligibility', status: 'SUPPORTED',
@@ -80,8 +86,8 @@ const demo3Claims: ClaimResult[] = [
     explanation: 'لم تتوفر مصادر كافية لمقارنة هذا الادعاء. غياب الدليل لا يعني أن الادعاء خاطئ.', evidence: [],
   },
   {
-    id: 'claim_02', text: 'آخر موعد للتقديم هو 1 مايو 2026.', type: 'deadline', status: 'UNVERIFIED',
-    originalExcerpt: 'آخر موعد للتقديم هو 1 مايو 2026.',
+    id: 'claim_02', text: 'آخر موعد للتقديم هو 1 مايو 2027.', type: 'deadline', status: 'UNVERIFIED',
+    originalExcerpt: 'آخر موعد للتقديم هو 1 مايو 2027.',
     explanation: 'لم تتوفر مصادر كافية لمقارنة هذا الادعاء. غياب الدليل لا يعني أن الادعاء خاطئ.', evidence: [],
   },
   {
@@ -100,12 +106,15 @@ export const DEMO_REPORTS: CheckReport[] = [
     summary: 'مثال توضيحي: فُحصت 3 ادعاءات، وكل ما أمكن فحصه مدعوم بالمصادر التوضيحية. هذا لا يعني ضمان صحة الإعلان.',
     claims: demo1Claims,
     linkChecks: [link1],
-    entities: { ...emptyEntities, organizations: ['برنامج التدريب الصيفي'], dates: ['15 يناير 2026'], deadlines: ['15 يناير 2026'], fees: ['التقديم مجاني بالكامل'], eligibility: ['البرنامج متاح لطلاب المرحلة الثانوية'], urls: ['https://apply.example.com/training'] },
+    entities: { ...emptyEntities, organizations: ['برنامج التدريب الصيفي'], dates: ['15 يناير 2027'], deadlines: ['15 يناير 2027'], fees: ['التقديم مجاني بالكامل'], eligibility: ['البرنامج متاح لطلاب المرحلة الثانوية'], urls: ['https://apply.example.com/training'] },
     limitations: ['بيانات توضيحية ثابتة وليست ناتج فحص مباشر.', 'الفحص الآلي لا يضمن صحة الإعلان بالكامل.'],
     nextSteps: nextStepsBase,
     sources: [src1],
+    research: demoResearch(1, 1),
+    searchQueries: [],
+    searchResultsLog: [],
     mode: 'demo', engineVersion: 'demo', isDemo: true, humanReviewNote: null, opportunityType: 'training',
-    inputText: 'مثال توضيحي: برنامج التدريب الصيفي لطلاب المرحلة الثانوية. التقديم مجاني بالكامل. آخر موعد للتقديم هو 15 يناير 2026. سجل عبر https://apply.example.com/training',
+    inputText: 'مثال توضيحي: برنامج التدريب الصيفي لطلاب المرحلة الثانوية. التقديم مجاني بالكامل. آخر موعد للتقديم هو 15 يناير 2027. سجل عبر https://apply.example.com/training',
     inputUrl: 'https://apply.example.com/training', createdAt: T, completedAt: T,
     stages: stages('SUPPORTED', 'مصادر توضيحية ثابتة.'),
   },
@@ -115,12 +124,15 @@ export const DEMO_REPORTS: CheckReport[] = [
     summary: 'مثال توضيحي: ظهر تعارض واضح بين ادعاء الموعد النهائي والمصدر التوضيحي. راجع الادعاء المتعارض ومقتطف الدليل.',
     claims: demo2Claims,
     linkChecks: [link2],
-    entities: { ...emptyEntities, organizations: ['المسابقة السنوية'], dates: ['20 مارس 2026', '28 فبراير 2026'], deadlines: ['20 مارس 2026'], eligibility: ['المسابقة مخصصة لطلاب المدارس'], urls: ['https://contest-portal.example.net/register'] },
+    entities: { ...emptyEntities, organizations: ['المسابقة السنوية'], dates: ['20 مارس 2027', '28 فبراير 2027'], deadlines: ['20 مارس 2027'], eligibility: ['المسابقة مخصصة لطلاب المدارس'], urls: ['https://contest-portal.example.net/register'] },
     limitations: ['بيانات توضيحية ثابتة وليست ناتج فحص مباشر.', 'التعارض هنا بين الإعلان والمصدر التوضيحي، ويجب مراجعة المصدر الرسمي يدويًا.'],
     nextSteps: ['قارن نص الادعاء المتعارض بمقتطف الدليل ورابط المصدر الظاهر في التقرير.', ...nextStepsBase],
     sources: [src2],
+    research: demoResearch(1, 1),
+    searchQueries: [],
+    searchResultsLog: [],
     mode: 'demo', engineVersion: 'demo', isDemo: true, humanReviewNote: null, opportunityType: 'competition',
-    inputText: 'مثال توضيحي: المسابقة السنوية مخصصة لطلاب المدارس. آخر موعد للتقديم هو 20 مارس 2026. سجل عبر https://contest-portal.example.net/register',
+    inputText: 'مثال توضيحي: المسابقة السنوية مخصصة لطلاب المدارس. آخر موعد للتقديم هو 20 مارس 2027. سجل عبر https://contest-portal.example.net/register',
     inputUrl: 'https://contest-portal.example.net/register', createdAt: T, completedAt: T,
     stages: stages('CONFLICT_FOUND', 'مصادر توضيحية ثابتة.'),
   },
@@ -130,12 +142,15 @@ export const DEMO_REPORTS: CheckReport[] = [
     summary: 'مثال توضيحي: لم تتوفر أدلة كافية للحكم على الإعلان. غياب الدليل لا يعني أن الإعلان مزيف، لكنه يستدعي التحقق يدويًا.',
     claims: demo3Claims,
     linkChecks: [],
-    entities: { ...emptyEntities, organizations: ['منحة دراسية'], dates: ['1 مايو 2026'], deadlines: ['1 مايو 2026'], contacts: ['للتسجيل أرسل رسالة على واتساب.'] },
+    entities: { ...emptyEntities, organizations: ['منحة دراسية'], dates: ['1 مايو 2027'], deadlines: ['1 مايو 2027'], contacts: ['للتسجيل أرسل رسالة على واتساب.'] },
     limitations: ['بيانات توضيحية ثابتة وليست ناتج فحص مباشر.', 'لم يُرفق رابط ولم تُجمع مصادر في هذا المثال.', 'غياب الدليل لا يُعد دليلًا على أن الإعلان مزيف.'],
     nextSteps: nextStepsBase,
     sources: [],
+    research: demoResearch(0, 0),
+    searchQueries: [],
+    searchResultsLog: [],
     mode: 'demo', engineVersion: 'demo', isDemo: true, humanReviewNote: null, opportunityType: 'scholarship',
-    inputText: 'مثال توضيحي: منحة دراسية كاملة لطلاب الثانوية العامة. آخر موعد للتقديم هو 1 مايو 2026. للتسجيل أرسل رسالة على واتساب.',
+    inputText: 'مثال توضيحي: منحة دراسية كاملة لطلاب الثانوية العامة. آخر موعد للتقديم هو 1 مايو 2027. للتسجيل أرسل رسالة على واتساب.',
     inputUrl: null, createdAt: T, completedAt: T,
     stages: stages('INSUFFICIENT_EVIDENCE', 'لا توجد مصادر في المثال.'),
   },

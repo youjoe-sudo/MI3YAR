@@ -14,8 +14,12 @@ export function StatusBadge({ status }: { status: OverallStatus }) {
 
 const CLAIM_CLASS: Record<ClaimStatus, string> = {
   SUPPORTED: 'badge-ok',
+  PARTIALLY_SUPPORTED: 'badge-warning',
   CONTRADICTED: 'badge-danger',
+  CONFLICTING_EVIDENCE: 'badge-danger',
+  OUTDATED: 'badge-warning',
   UNVERIFIED: 'badge-warning',
+  NOT_APPLICABLE: 'badge-muted',
   NOT_CHECKED: 'badge-muted',
 };
 

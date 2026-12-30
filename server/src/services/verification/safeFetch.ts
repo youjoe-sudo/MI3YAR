@@ -157,7 +157,7 @@ async function resolvePublicAddresses(rawHostname: string): Promise<Array<{ addr
   return records;
 }
 
-function requestOnce(url: URL, pinned: Array<{ address: string; family: number }>, timeoutMs: number) {
+function requestOnce(url: URL, pinned: Array<{ address: string; family: number }>, timeoutMs: number, signal?: AbortSignal) {
   return new Promise<{ status: number; headers: http.IncomingHttpHeaders; body: Buffer }>((resolve, reject) => {
     const lib = url.protocol === 'https:' ? https : http;
     const req = lib.request(
@@ -199,11 +199,21 @@ function requestOnce(url: URL, pinned: Array<{ address: string; family: number }
     );
     req.on('timeout', () => req.destroy(new Error('انتهت مهلة الاتصال.')));
     req.on('error', reject);
+    const onAbort = () => req.destroy(new Error('أُلغي الطلب.'));
+    if (signal) {
+      if (signal.aborted) {
+        req.destroy();
+        reject(new Error('أُلغي الطلب.'));
+        return;
+      }
+      signal.addEventListener('abort', onAbort, { once: true });
+      req.on('close', () => signal.removeEventListener('abort', onAbort));
+    }
     req.end();
   });
 }
 
-export async function safeFetch(rawUrl: string, opts: { timeoutMs?: number } = {}): Promise<SafeFetchResult> {
+export async function safeFetch(rawUrl: string, opts: { timeoutMs?: number; signal?: AbortSignal } = {}): Promise<SafeFetchResult> {
   const base: SafeFetchResult = {
     ok: false, blocked: false, status: null, finalUrl: rawUrl, contentType: null, body: '', redirects: 0, error: null,
   };
@@ -216,8 +226,9 @@ export async function safeFetch(rawUrl: string, opts: { timeoutMs?: number } = {
   let redirects = 0;
   try {
     while (true) {
+      if (opts.signal?.aborted) return { ...base, finalUrl: current.toString(), redirects, error: 'أُلغي الطلب.' };
       const pinned = await resolvePublicAddresses(current.hostname);
-      const res = await requestOnce(current, pinned, opts.timeoutMs ?? TIMEOUT_MS);
+      const res = await requestOnce(current, pinned, opts.timeoutMs ?? TIMEOUT_MS, opts.signal);
       if (res.status >= 300 && res.status < 400 && res.headers.location) {
         if (redirects >= MAX_REDIRECTS) throw new UrlBlockedError('عدد التحويلات أكبر من الحد المسموح.');
         current = validatePublicUrl(new URL(res.headers.location, current).toString());

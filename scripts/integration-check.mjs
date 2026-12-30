@@ -56,6 +56,31 @@ check('listed in own history', list.json?.data?.checks?.some((c) => c.id === rep
 const fetched = await req('GET', `/checks/${report.id}`);
 check('get check by id', fetched.status === 200 && fetched.json?.data?.report?.id === report.id && fetched.json?.data?.report?.claims?.[0]?.text === report.claims[0].text);
 
+// التحقق من تخزين بيانات المحرك متعدد المصادر في PostgreSQL الحقيقية
+const conn = (process.env.DATABASE_POOL_URL || process.env.DATABASE_URL || '').trim();
+if (/^postgres(ql)?:\/\//i.test(conn)) {
+  const { default: pg } = await import('pg');
+  const sslDisabled = /[?&]sslmode=disable/i.test(conn);
+  const pool = new pg.Pool({ connectionString: conn, ssl: sslDisabled ? undefined : { rejectUnauthorized: false }, max: 2, connectionTimeoutMillis: 15000 });
+  try {
+    const id = report.id;
+    const q = await pool.query('SELECT COUNT(*)::int AS n FROM search_queries WHERE check_id=$1', [id]);
+    const r = await pool.query('SELECT COUNT(*)::int AS n FROM search_results WHERE check_id=$1', [id]);
+    const s = await pool.query('SELECT COUNT(*)::int AS n, COUNT(fetch_mode)::int AS modes, COUNT(provider)::int AS providers, COUNT(source_type)::int AS types FROM sources WHERE check_id=$1', [id]);
+    const c = await pool.query("SELECT COUNT(*)::int AS n FROM claims WHERE check_id=$1 AND claim_status IN ('SUPPORTED','PARTIALLY_SUPPORTED','CONTRADICTED','CONFLICTING_EVIDENCE','OUTDATED','UNVERIFIED','NOT_APPLICABLE','NOT_CHECKED')", [id]);
+    const chk = await pool.query('SELECT research_summary, engine_version FROM checks WHERE id=$1', [id]);
+    check('search queries persisted in postgres', q.rows[0].n > 0, JSON.stringify(q.rows[0]));
+    check('search results persisted in postgres', r.rows[0].n >= q.rows[0].n, JSON.stringify(r.rows[0]));
+    check('sources new columns populated', s.rows[0].n > 0 && s.rows[0].modes === s.rows[0].n && s.rows[0].providers > 0 && s.rows[0].types === s.rows[0].n, JSON.stringify(s.rows[0]));
+    check('expanded claim statuses accepted by constraint', c.rows[0].n === report.claims.length, JSON.stringify({ db: c.rows[0].n, report: report.claims.length }));
+    check('research summary and engine version stored', chk.rows[0]?.engine_version === '2.0.0' && Boolean(chk.rows[0]?.research_summary), JSON.stringify({ v: chk.rows[0]?.engine_version, hasResearch: Boolean(chk.rows[0]?.research_summary) }));
+  } finally {
+    await pool.end();
+  }
+} else {
+  console.log('SKIP direct postgres persistence checks (no postgres connection string)');
+}
+
 const share = await req('POST', `/checks/${report.id}/share`);
 const token = share.json?.data?.token;
 const shared = await req('GET', `/share/${token}`);

@@ -1,6 +1,7 @@
 import net from 'node:net';
-import type { LinkCheck } from '../../../../shared/types.js';
+import type { LinkCheck, LinkPageStatus, LinkPageType } from '../../../../shared/types.js';
 import { validatePublicUrl, type SafeFetchResult } from './safeFetch.js';
+import { classifyLinkPage } from './sourceQuality.js';
 
 export interface TrustedSourceRef {
   name: string;
@@ -29,7 +30,16 @@ function matchesTrusted(host: string, trustedDomain: string): boolean {
   return host === trustedDomain || host.endsWith(`.${trustedDomain}`);
 }
 
-export function reviewLink(rawUrl: string, trusted: TrustedSourceRef[], fetched?: SafeFetchResult): LinkCheck {
+export interface LinkPageInfo {
+  title?: string | null;
+  text?: string;
+  pageType?: LinkPageType;
+  loginRequired?: boolean;
+  dynamicContent?: boolean;
+  matchedOpportunity?: boolean | null;
+}
+
+export function reviewLink(rawUrl: string, trusted: TrustedSourceRef[], fetched?: SafeFetchResult, pageInfo?: LinkPageInfo): LinkCheck {
   const notes: string[] = [];
   const riskSignals: string[] = [];
   let url: URL;
@@ -39,6 +49,7 @@ export function reviewLink(rawUrl: string, trusted: TrustedSourceRef[], fetched?
     return {
       url: rawUrl, domain: null, valid: false, https: false, reachable: null, finalUrl: null, redirects: 0,
       notes: ['تعذر فحص الرابط بأمان: ' + (e instanceof Error ? e.message : 'الرابط غير مسموح.')], riskSignals: [], lookedLikeOfficial: null, status: 'blocked',
+      pageType: 'unknown', pageStatus: 'blocked', pageTitle: null, matchedOpportunity: null,
     };
   }
   if (fetched?.blocked) {
@@ -46,6 +57,7 @@ export function reviewLink(rawUrl: string, trusted: TrustedSourceRef[], fetched?
       url: rawUrl, domain: url.hostname, valid: true, https: url.protocol === 'https:', reachable: null, finalUrl: null, redirects: 0,
       notes: ['تعذر فحص الرابط بأمان: ' + (fetched.error || 'الرابط يشير إلى عنوان غير مسموح.')],
       riskSignals: [], lookedLikeOfficial: null, status: 'blocked',
+      pageType: pageInfo?.pageType || classifyLinkPage(rawUrl, trusted), pageStatus: 'blocked', pageTitle: null, matchedOpportunity: null,
     };
   }
 
@@ -102,9 +114,27 @@ export function reviewLink(rawUrl: string, trusted: TrustedSourceRef[], fetched?
   if (riskSignals.length > 0) status = 'warning';
   else if (fetched && !fetched.ok) status = 'unreachable';
 
+  const finalUrl = fetched?.ok ? fetched.finalUrl : null;
+  const pageType: LinkPageType = pageInfo?.pageType || classifyLinkPage(finalUrl || rawUrl, trusted, pageInfo?.title || '', pageInfo?.text || '');
+  let pageStatus: LinkPageStatus = 'not_checked';
+  if (fetched) {
+    if (!fetched.ok) pageStatus = 'unavailable';
+    else if (pageInfo?.loginRequired) pageStatus = 'login_required';
+    else if (pageInfo?.dynamicContent) pageStatus = 'dynamic_content';
+    else if (pageInfo?.matchedOpportunity === false) pageStatus = 'mismatch';
+    else if (fetched.redirects > 0) pageStatus = 'redirected';
+    else pageStatus = 'available';
+  }
+  if (pageInfo?.loginRequired && pageStatus !== 'login_required') pageStatus = 'login_required';
+  if (pageStatus === 'login_required') notes.push('الصفحة تبدو بحاجة إلى تسجيل دخول؛ لم نتجاوز أي جدار دخول.');
+  if (pageStatus === 'dynamic_content') notes.push('محتوى الصفحة يبدو ديناميكيًا أو قصيرًا جدًا؛ قد لا يظهر النص الكامل عند الجلب.');
+  if (pageStatus === 'mismatch') notes.push('محتوى الصفحة لا يتطابق مع تفاصيل الفرصة في الإعلان؛ لا نستنتج أنها مزيفة، لكنها لا تثبت الادعاء.');
+  if (pageType === 'official_organization' && fetched?.ok) notes.push('الصفحة تابعة للجهة لكنها تبدو صفحة عامة؛ كون النطاق رسميًا لا يثبت تفاصيل الإعلان.');
+
   return {
     url: rawUrl, domain: host, valid: true, https, reachable, finalUrl: fetched?.finalUrl ?? null, redirects: fetched?.redirects ?? 0,
     notes, riskSignals, lookedLikeOfficial, status,
+    pageType, pageStatus, pageTitle: pageInfo?.title ?? null, matchedOpportunity: pageInfo?.matchedOpportunity ?? null,
   };
 }
 
