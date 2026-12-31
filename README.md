@@ -152,3 +152,5 @@ node scripts/visual-qa.mjs              # لقطات Desktop/Mobile فاتح/د�
 npm run test:regression                 # 198 فحص محرك التحقق متعدد المصادر (Fixtures محلية بلا شبكة أو قاعدة بيانات)
 npm run test:providers                  # 19 فحصًا لواجهات مزودات البحث الخمسة عبر خادم وهمي محلي
 ```
+
+<!-- deploy: provider config check -->
